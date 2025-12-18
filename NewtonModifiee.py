@@ -1,16 +1,30 @@
 import numpy as np
 
 def NewtonModifiee(fonction_racine, h, x0, nmax, tolr):
-    iterations = []
-    x = x0
-    for _ in range(nmax):
-        f_x = fonction_racine(x)
-        df_x = (fonction_racine(x + h) - fonction_racine(x)) / h
-        if abs(df_x) < tolr:
-            break
-        x_new = x - f_x / df_x
-        iterations.append(x_new)
-        if abs(x_new - x) < tolr:
-            break
-        x = x_new
+    n = len(x0)
+    iterations = np.zeros((n, nmax + 1))
+    iterations[:, 0] = x0 # Associer x0 à la première colonne de la matrice
+    
+    for i in range(nmax):
+        x_i = iterations[:, i]
+        f_i = fonction_racine(x_i)
+        
+        J = np.zeros((n, n))
+        
+        for j in range(n):
+            # Cela permet d'implémenter l'équation 1 dans l'énoncé du devoir
+            v = np.zeros(n)
+            v[j] = h            
+
+            J[:, j] = (fonction_racine(x_i + v) - f_i) / 2
+        
+            delta_x = np.linalg.solve(J, -f_i)
+        
+        x_new = x_i + delta_x
+        iterations[:, i + 1] = x_new
+        
+        # Test de convergence
+        if (abs(delta_x) / abs(x_new)) < tolr:
+            return iterations[:, :i+2]
+    
     return iterations
