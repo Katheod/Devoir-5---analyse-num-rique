@@ -13,7 +13,7 @@ def NewtonModifiee(fonction_racine, h, x0, nmax, tolr):
         
         matrixNulle = True
         for j in range(n):
-            v = np.ones(n)
+            v = np.zeros(n)
             v[j] = h
 
             matrixNulle = True          
@@ -21,7 +21,7 @@ def NewtonModifiee(fonction_racine, h, x0, nmax, tolr):
             J[:, j] = (fonction_racine(x_i + v) - f_i) / h
 
             #delta_x = np.linalg.solve(J, -f_i)
-            delta_x = -np.linalg.pinv(J) @ f_k
+            delta_x = -np.linalg.pinv(J) @ f_i
         
         if matrixNulle:
             x_new = x_i + delta_x
