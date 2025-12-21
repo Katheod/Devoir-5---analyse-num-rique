@@ -20,14 +20,15 @@ def NewtonModifiee(fonction_racine, h, x0, nmax, tolr):
 
             J[:, j] = (fonction_racine(x_i + v) - f_i) / h
 
-            delta_x = np.linalg.solve(J, -f_i)
+            #delta_x = np.linalg.solve(J, -f_i)
+            delta_x = -np.linalg.pinv(J) @ f_k
         
         if matrixNulle:
             x_new = x_i + delta_x
             iterations[:, i + 1] = x_new
             
             # Test de convergence
-            if (abs(delta_x) / abs(x_new)) < tolr:
+            if np.all(abs(delta_x) / abs(x_new)) < tolr:
                 return iterations[:, :i+2]
     
     return iterations
