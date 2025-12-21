@@ -11,20 +11,23 @@ def NewtonModifiee(fonction_racine, h, x0, nmax, tolr):
         
         J = np.zeros((n, n))
         
+        matrixNulle = True
         for j in range(n):
-            # Cela permet d'implémenter l'équation 1 dans l'énoncé du devoir
             v = np.zeros(n)
-            v[j] = h            
+            v[j] = h
+            print(fonction_racine(x_i + v) - f_i)
+            matrixNulle = True          
 
-            J[:, j] = (fonction_racine(x_i + v) - f_i) / 2
-        
+            J[:, j] = (fonction_racine(x_i + v) - f_i) / h
+
             delta_x = np.linalg.solve(J, -f_i)
         
-        x_new = x_i + delta_x
-        iterations[:, i + 1] = x_new
-        
-        # Test de convergence
-        if (abs(delta_x) / abs(x_new)) < tolr:
-            return iterations[:, :i+2]
+        if matrixNulle:
+            x_new = x_i + delta_x
+            iterations[:, i + 1] = x_new
+            
+            # Test de convergence
+            if (abs(delta_x) / abs(x_new)) < tolr:
+                return iterations[:, :i+2]
     
     return iterations

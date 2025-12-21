@@ -5,13 +5,16 @@ from NewtonModifiee import NewtonModifiee
 # QUESTION 2A)
 
 g = 9.81          # gravité
-mu = 0.25         # coefficient de frottement 
+mu = 0.25         # coefficient de frottement
+
+def s(x1, x2): # Surface du terrain de golf.
+    return ((x1 - 10.0)**2)/125.0 + ((x2 - 5.0)**2)/125.0 - 1.0
 
 def N_vec(Y1, Y2): # Gradient de la surface au point (x1,x2) = (Y1,Y2).
-    Nx = 2.0 * (Y1 - 10.0) / 125.0
+    Nx = 2.0 * (Y1 - 10.0) / 125.0  # Selon le manuel à la page 418, les dérivées partielles sont négatives
     Ny = 2.0 * (Y2 - 5.0) / 125.0
     Nz = 1.0
-    return np.array([Nx, Ny, Nz])
+    return np.array([-Nx, -Ny, Nz])
 
 def n_unit(Y1, Y2): # Vecteur normal unitaire.
     N = N_vec(Y1, Y2)
@@ -87,7 +90,7 @@ nmax = 20
 tolr = 1e-3
 
 # Valeurs de première itération
-x0 = np.array([5.0, 5.0, 3.0])
+x0 = np.array([5.0, 5.0, 3.0]).T
 
 iterations = NewtonModifiee(fonction_racine, h_newton, x0, nmax, tolr)
 sol = iterations[:, -1]
@@ -118,7 +121,10 @@ X2 = Y_all[1, :]   # Y2(tau)
 # Hauteur de la balle (x3)
 X3 = ((X1 - 10.0)**2)/125.0 + ((X2 - 5.0)**2)/125.0 - 1.0
 
-print(f"La position initiale de la balle est x={X1},y={X2},z={X3}")
+print(f"La position initiale de la balle est : \n")
+print(f"x={X1}\n")
+print(f"y={X2}\n")
+print(f"z={X3}\n")
 
 
 
