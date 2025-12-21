@@ -172,11 +172,12 @@ ax.set_title("Trajectoire de la balle sur la surface")
 ax.legend()
 # ajuster les limites pour correspondre à la figure du livre
 ax.set_xlim(x1_max, x1_min)
-ax.set_ylim(x2_min, x2_max)
+ax.set_ylim(x2_max, x2_min)
 ax.set_zlim(-1,2)
 
 plt.tight_layout()
 plt.show()
+
 
 
 
