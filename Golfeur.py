@@ -105,7 +105,7 @@ print("T =", T_sol)
 
 
 
-#Position initiale
+#Position de la balle
 h_rk4 = 1e-2
 N = 100
 
@@ -121,10 +121,7 @@ X2 = Y_all[1, :]   # Y2(tau)
 # Hauteur de la balle (x3)
 X3 = ((X1 - 10.0)**2)/125.0 + ((X2 - 5.0)**2)/125.0 - 1.0
 
-print(f"La position initiale de la balle est : \n")
-print(f"x={X1}\n")
-print(f"y={X2}\n")
-print(f"z={X3}\n")
+print(f"La position initiale de la balle est x={X1},y={X2},z={X3}")
 
 
 
@@ -179,3 +176,4 @@ ax.set_ylim(x2_min, x2_max)
 
 plt.tight_layout()
 plt.show()
+
