@@ -28,7 +28,7 @@ def NewtonModifiee(fonction_racine, h, x0, nmax, tolr):
             iterations[:, i + 1] = x_new
             
             # Test de convergence
-            if (abs(delta_x) / abs(x_new)) < tolr:
+            if np.all(abs(delta_x) / abs(x_new)) < tolr:
                 return iterations[:, :i+2]
     
     return iterations
